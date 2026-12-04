@@ -1,4 +1,5 @@
 import type { EventOut, TaskDetail } from "../api";
+import { ILLUSTRATIONS } from "../assets/illustrations";
 import {
   formatTime,
   isTerminal,
@@ -6,6 +7,7 @@ import {
   statusLabel,
 } from "../lib";
 import { AgentTimeline } from "./AgentTimeline";
+import { IconDocument, IconGraph, IconRefresh } from "./Icons";
 import { EmptyState } from "./StateViews";
 
 interface Props {
@@ -33,20 +35,30 @@ export function RunStep({
     return (
       <EmptyState
         title="尚未选择运行"
-        description="从左侧运行记录选择一次研究，或先在 01 定义一个研究任务。"
+        description="从左侧运行记录选择一次研究，或先在「定义研究」创建一个研究任务。"
+        illustration="workbench"
       />
     );
   }
   const terminal = isTerminal(detail.status);
+  const running = detail.status === "RUNNING";
   const canResume =
     detail.status !== "RUNNING" && detail.status !== "SUCCEEDED";
   const contract = detail.contract;
 
   return (
     <section className="run-step" aria-labelledby="run-title">
-      <header className="stage-head">
-        <div>
-          <p className="section-kicker">STEP 02 / RUN</p>
+      <header className="stage-head run-hero">
+        <div className="run-hero-art" aria-hidden="true">
+          <img
+            src={ILLUSTRATIONS.graphConstellation.src}
+            width={ILLUSTRATIONS.graphConstellation.width}
+            height={ILLUSTRATIONS.graphConstellation.height}
+            alt=""
+            decoding="sync"
+          />
+        </div>
+        <div className="run-hero-copy">
           <h2 id="run-title">{detail.objective}</h2>
           <p className="stage-lede">
             {detail.regions.join("、")} · {detail.mode_label} ·{" "}
@@ -68,7 +80,13 @@ export function RunStep({
               恢复运行
             </button>
           ) : null}
-          <button type="button" onClick={onRefresh} disabled={busy}>
+          <button
+            type="button"
+            className="btn-with-icon"
+            onClick={onRefresh}
+            disabled={busy}
+          >
+            <IconRefresh size={14} />
             刷新
           </button>
         </div>
@@ -77,7 +95,10 @@ export function RunStep({
       <div className="run-status-strip">
         <div>
           <span className="strip-label">状态</span>
-          <strong>{statusLabel(detail.status)}</strong>
+          <strong className="strip-status-value">
+            {running ? <span className="live-pulse-dot" aria-hidden="true" /> : null}
+            {statusLabel(detail.status)}
+          </strong>
         </div>
         <div>
           <span className="strip-label">结果</span>
@@ -85,20 +106,26 @@ export function RunStep({
         </div>
         <div>
           <span className="strip-label">创建</span>
-          <strong>{formatTime(detail.created_at)}</strong>
+          <strong className="tabular-num">{formatTime(detail.created_at)}</strong>
         </div>
         <div>
           <span className="strip-label">结束</span>
-          <strong>
+          <strong className="tabular-num">
             {detail.finished_at ? formatTime(detail.finished_at) : "—"}
           </strong>
         </div>
         {terminal ? (
           <div className="result-links">
-            <button type="button" onClick={onGraph}>
+            <button type="button" className="btn-with-icon" onClick={onGraph}>
+              <IconGraph size={14} />
               查看证据图谱
             </button>
-            <button type="button" onClick={onReport}>
+            <button
+              type="button"
+              className="btn-with-icon btn-primary-inline"
+              onClick={onReport}
+            >
+              <IconDocument size={14} />
               打开报告工作台
             </button>
           </div>
@@ -120,7 +147,7 @@ export function RunStep({
       <dl className="contract-summary">
         <div>
           <dt>时间窗口</dt>
-          <dd>
+          <dd className="tabular-num">
             {contract.date_window.start || contract.date_window.end
               ? `${contract.date_window.start ?? "…"} ~ ${contract.date_window.end ?? "…"}`
               : "未限定"}
@@ -128,19 +155,23 @@ export function RunStep({
         </div>
         <div>
           <dt>必答问题</dt>
-          <dd>{contract.required_questions.length} 个</dd>
+          <dd className="tabular-num">{contract.required_questions.length} 个</dd>
         </div>
         <div>
           <dt>独立来源门槛</dt>
-          <dd>{contract.evidence_thresholds.min_independent_sources}</dd>
+          <dd className="tabular-num">
+            {contract.evidence_thresholds.min_independent_sources}
+          </dd>
         </div>
         <div>
           <dt>支持结论门槛</dt>
-          <dd>{contract.evidence_thresholds.min_supported_claims}</dd>
+          <dd className="tabular-num">
+            {contract.evidence_thresholds.min_supported_claims}
+          </dd>
         </div>
         <div>
           <dt>截止秒数</dt>
-          <dd>{contract.budget.deadline_seconds}</dd>
+          <dd className="tabular-num">{contract.budget.deadline_seconds}</dd>
         </div>
         <div>
           <dt>运行模式</dt>

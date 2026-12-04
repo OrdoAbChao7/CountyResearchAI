@@ -6,6 +6,7 @@ import type {
 } from "../api";
 import { getSource, listEvidence } from "../api";
 import { formatTime, verificationLabel } from "../lib";
+import { IconClose } from "./Icons";
 import { SourceContentView } from "./SourceContentView";
 import { EmptyState, ErrorState, LoadingState } from "./StateViews";
 
@@ -184,15 +185,16 @@ export function EvidenceDrawer({
       >
         <header className="drawer-head">
           <div>
-            <p className="section-kicker">EVIDENCE DRAWER</p>
             <h2 id="evidence-drawer-title">证据抽屉</h2>
           </div>
           <button
             ref={closeRef}
             type="button"
+            className="btn-with-icon"
             onClick={onClose}
             aria-label="关闭证据抽屉"
           >
+            <IconClose size={14} />
             关闭
           </button>
         </header>
@@ -305,6 +307,7 @@ export function EvidenceDrawer({
               <EmptyState
                 title="选择一条证据"
                 description="查看结论、确定性校验原因、精确引文与来源快照。"
+                illustration="archive"
               />
             ) : (
               <>

@@ -19,6 +19,7 @@ import { RunStep } from "./components/RunStep";
 import { LoadingState } from "./components/StateViews";
 import { StatusBar } from "./components/StatusBar";
 import { StepRail } from "./components/StepRail";
+import { IconArchive, IconClose, IconRefresh } from "./components/Icons";
 
 const STEP_TITLES: Record<WorkspaceStep, string> = {
   1: "定义研究",
@@ -462,19 +463,23 @@ export default function App() {
             </span>
             <button
               type="button"
+              className="btn-with-icon"
               onClick={() => {
                 setDrawerFocus(null);
                 setDrawerOpen(true);
               }}
               disabled={!detail || !terminal}
             >
+              <IconArchive size={14} />
               证据抽屉
             </button>
             <button
               type="button"
+              className="btn-with-icon"
               onClick={() => void refresh()}
               disabled={busy || !selectedId}
             >
+              <IconRefresh size={14} />
               刷新
             </button>
           </div>
@@ -483,7 +488,12 @@ export default function App() {
         {error ? (
           <div className="error-banner" role="alert">
             <span>{error}</span>
-            <button type="button" onClick={() => setError("")}>
+            <button
+              type="button"
+              className="btn-with-icon"
+              onClick={() => setError("")}
+            >
+              <IconClose size={13} />
               关闭
             </button>
           </div>

@@ -65,7 +65,6 @@ export function QuestionsPanel({
     <section className="questions-panel" aria-labelledby="questions-title">
       <div className="section-heading">
         <div>
-          <p className="section-kicker">QUESTION TREE</p>
           <h2 id="questions-title">问题覆盖</h2>
         </div>
         <span className="coverage-value">{formatPercent(data.coverage_rate)}</span>

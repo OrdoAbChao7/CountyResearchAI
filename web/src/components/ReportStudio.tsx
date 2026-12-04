@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import type { ReportView, TaskDetail } from "../api";
 import { getReportJson } from "../api";
 import { formatTime, isTerminal } from "../lib";
+import { ILLUSTRATIONS } from "../assets/illustrations";
+import { IconDownload } from "./Icons";
 import { MarkdownView } from "./MarkdownView";
 import { EmptyState, ErrorState, LoadingState } from "./StateViews";
 
@@ -115,6 +117,7 @@ export function ReportStudio({
         <EmptyState
           title="报告尚未生成"
           description="工作台只会在运行完成后一次性展示程序生成的核验报告，不伪造逐节流式输出。你仍可在「运行研究」中查看真实 Agent 事件。"
+          illustration="archive"
         />
       </section>
     );
@@ -159,23 +162,36 @@ export function ReportStudio({
   return (
     <section className="report-studio" aria-labelledby="report-title">
       <header className="report-head">
-        <div>
-          <p className="section-kicker">VERIFIED REPORT</p>
-          <h2 id="report-title">
-            {report.county}
-            {report.focus}研究报告
-          </h2>
-          <p className="report-meta">
-            <span className="badge badge-good">程序生成</span>
-            <span>
-              已核验 {report.verification.verified}/{report.verification.total}
-            </span>
-            <span>生成于 {formatTime(report.generated_at)}</span>
-            <code>{report.provenance}</code>
-          </p>
+        <div className="report-head-lead">
+          <div className="report-seal" aria-hidden="true">
+            <img
+              src={ILLUSTRATIONS.verifiedSeal.src}
+              width={ILLUSTRATIONS.verifiedSeal.width}
+              height={ILLUSTRATIONS.verifiedSeal.height}
+              alt=""
+              decoding="sync"
+            />
+          </div>
+          <div>
+            <h2 id="report-title">
+              {report.county}
+              {report.focus}研究报告
+            </h2>
+            <p className="report-meta">
+              <span className="badge badge-good">程序生成</span>
+              <span className="tabular-num">
+                已核验 {report.verification.verified}/{report.verification.total}
+              </span>
+              <span className="tabular-num">
+                生成于 {formatTime(report.generated_at)}
+              </span>
+              <code>{report.provenance}</code>
+            </p>
+          </div>
         </div>
         <div className="report-actions">
-          <button type="button" onClick={download}>
+          <button type="button" className="btn-with-icon" onClick={download}>
+            <IconDownload size={14} />
             下载核验报告
           </button>
         </div>
@@ -367,7 +383,6 @@ function DisputesPanel({
       <section className="dispute-block wide" aria-labelledby="conflicts-title">
         <header className="dispute-head">
           <div>
-            <p className="section-kicker">CONFLICTS</p>
             <h3 id="conflicts-title">多来源数值冲突</h3>
           </div>
           <span className="badge badge-warn">{conflicts.length}</span>
@@ -376,6 +391,7 @@ function DisputesPanel({
           <EmptyState
             title="没有记录数值冲突"
             description="这不代表来源之间不存在差异；只表示本次运行没有产生可比较的冲突记录。"
+            illustration="none"
           />
         ) : (
           <ul className="conflict-list">
@@ -440,7 +456,6 @@ function DisputesPanel({
       >
         <header className="dispute-head">
           <div>
-            <p className="section-kicker">VERIFIED CLAIMS</p>
             <h3 id="claim-conflicts-title">已核验结论冲突</h3>
           </div>
           <span className="badge badge-neutral">{claimConflicts.length}</span>
@@ -449,6 +464,7 @@ function DisputesPanel({
           <EmptyState
             title="没有已核验结论互相冲突"
             description="只有具备独立支持且数值可比的结论才会进入这里。"
+            illustration="none"
           />
         ) : (
           <ul className="claim-conflict-list">
@@ -501,7 +517,6 @@ function DisputesPanel({
       <section className="dispute-block" aria-labelledby="gaps-title">
         <header className="dispute-head">
           <div>
-            <p className="section-kicker">GAPS</p>
             <h3 id="gaps-title">结构化证据缺口</h3>
           </div>
           <span className="badge badge-warn">{gaps.length}</span>
@@ -510,6 +525,7 @@ function DisputesPanel({
           <EmptyState
             title="没有记录结构化缺口"
             description="这不代表现有证据已经充分；只表示本次运行没有产生缺口记录。"
+            illustration="none"
           />
         ) : (
           <table className="gap-table">

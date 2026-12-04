@@ -13,6 +13,13 @@ import {
   statusLabel,
   type WorkspaceStep,
 } from "../lib";
+import { ILLUSTRATIONS } from "../assets/illustrations";
+import {
+  IconActivity,
+  IconCompass,
+  IconDocument,
+  IconGraph,
+} from "./Icons";
 
 interface Props {
   detail: TaskDetail | null;
@@ -58,16 +65,29 @@ export function ContextPanel({
       <aside className="context-panel" aria-label="运行上下文">
         <div className="context-scroll">
           <header className="context-head">
-            <p className="section-kicker">CONTEXT</p>
+            <div className="context-empty-art" aria-hidden="true">
+              <img
+                src={ILLUSTRATIONS.emptyWorkbench.src}
+                width={ILLUSTRATIONS.emptyWorkbench.width}
+                height={ILLUSTRATIONS.emptyWorkbench.height}
+                alt=""
+                decoding="sync"
+              />
+            </div>
             <h2>未选择运行</h2>
             <p className="muted">
-              在 01 定义一个研究任务，或从左侧运行记录中选择一次已持久化的运行。
+              在「定义研究」发起新任务，或从左侧运行记录中选择一次已持久化的运行。
             </p>
           </header>
           <section className="context-block" aria-labelledby="context-empty-title">
             <h3 id="context-empty-title">工作台导航</h3>
             <div className="context-actions">
-              <button type="button" onClick={() => onStep(1)}>
+              <button
+                type="button"
+                className="btn-with-icon"
+                onClick={() => onStep(1)}
+              >
+                <IconCompass size={14} />
                 定义研究
               </button>
             </div>
@@ -99,7 +119,6 @@ export function ContextPanel({
     <aside className="context-panel" aria-label="运行上下文">
       <div className="context-scroll">
         <header className="context-head">
-          <p className="section-kicker">CONTEXT</p>
           <h2>{detail.regions.join("、") || "未指定地区"}</h2>
           <p className="muted">
             {detail.contract.research_focus || detail.objective}
@@ -215,23 +234,29 @@ export function ContextPanel({
           <div className="context-actions">
             <button
               type="button"
+              className="btn-with-icon"
               disabled={step === 2}
               onClick={() => onStep(2)}
             >
+              <IconActivity size={14} />
               运行时间线
             </button>
             <button
               type="button"
+              className="btn-with-icon"
               disabled={!terminal || step === 3}
               onClick={() => onStep(3)}
             >
+              <IconGraph size={14} />
               证据图谱
             </button>
             <button
               type="button"
+              className="btn-with-icon"
               disabled={!terminal || step === 4}
               onClick={() => onStep(4)}
             >
+              <IconDocument size={14} />
               报告工作台
             </button>
           </div>
