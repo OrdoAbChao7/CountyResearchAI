@@ -3,6 +3,7 @@ import type { GraphEdge, GraphNode, GraphNodeType, GraphView } from "../api";
 import { getGraph } from "../api";
 import { NODE_COLORS } from "../graphPalette";
 import { isLargeGraph } from "../graphLayout";
+import { IconGraph, IconList } from "./Icons";
 import { EmptyState, ErrorState, LoadingState } from "./StateViews";
 
 const GraphCanvas = lazy(() => import("./GraphCanvas"));
@@ -174,6 +175,7 @@ export function GraphPanel({
         <EmptyState
           title="图谱尚未生成"
           description="问题树、证据项、来源、冲突与缺口在运行完成后从持久化结果投影，不在运行中伪造节点。"
+          illustration="constellation"
         />
       </section>
     );
@@ -202,7 +204,6 @@ export function GraphPanel({
     <section className="graph-panel" aria-labelledby="graph-title">
       <div className="section-heading">
         <div>
-          <p className="section-kicker">EVIDENCE GRAPH</p>
           <h2 id="graph-title">证据图谱</h2>
         </div>
         <div className="graph-stats">
@@ -267,18 +268,20 @@ export function GraphPanel({
             type="button"
             role="tab"
             aria-selected={viewMode === "graph"}
-            className={viewMode === "graph" ? "active" : ""}
+            className={`btn-with-icon ${viewMode === "graph" ? "active" : ""}`}
             onClick={() => setViewMode("graph")}
           >
+            <IconGraph size={13} />
             图形
           </button>
           <button
             type="button"
             role="tab"
             aria-selected={viewMode === "list"}
-            className={viewMode === "list" ? "active" : ""}
+            className={`btn-with-icon ${viewMode === "list" ? "active" : ""}`}
             onClick={() => setViewMode("list")}
           >
+            <IconList size={13} />
             列表
           </button>
         </div>
